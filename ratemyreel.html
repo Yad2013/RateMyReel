@@ -15,7 +15,182 @@
       background-color: #09090b;
       color: #f4f4f5;
       min-height: 100vh;
+      margin: 0;
     }
+    /* Self-contained fallback styles when external Tailwind CDN is blocked/unavailable */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .top-4 { top: 1rem; }
+    .top-2\.5 { top: 0.625rem; }
+    .right-2\.5 { right: 0.625rem; }
+    .right-4 { right: 1rem; }
+    .left-4 { left: 1rem; }
+    .bottom-5 { bottom: 1.25rem; }
+    .right-5 { right: 1.25rem; }
+    .z-10 { z-index: 10; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .z-\[60\] { z-index: 60; }
+    .z-\[70\] { z-index: 70; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-2.grid-cols-1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+      .lg\:col-span-3 { grid-column: span 3 / span 3; }
+    }
+    .w-full { width: 100%; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .h-4 { height: 1rem; } .w-4 { width: 1rem; }
+    .h-5 { height: 1.25rem; } .w-5 { width: 1.25rem; }
+    .h-7 { height: 1.75rem; } .w-7 { width: 1.75rem; }
+    .h-8 { height: 2rem; } .w-8 { width: 2rem; }
+    .h-9 { height: 2.25rem; } .w-9 { width: 2.25rem; }
+    .h-10 { height: 2.5rem; } .w-10 { width: 2.5rem; }
+    .h-12 { height: 3rem; } .w-12 { width: 3rem; }
+    .h-16 { height: 4rem; } .w-16 { width: 4rem; }
+    .h-full { height: 100%; }
+    .aspect-video { aspect-ratio: 16 / 9; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .object-cover { object-fit: cover; }
+    .text-center { text-align: center; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid #27272a; }
+    .border-2 { border-width: 2px; }
+    .border-dashed { border-style: dashed; }
+    .border-t { border-top: 1px solid #27272a; }
+    .border-b { border-bottom: 1px solid #27272a; }
+    .border-zinc-700 { border-color: #3f3f46; }
+    .border-zinc-800 { border-color: #27272a; }
+    .border-zinc-800\/80 { border-color: rgba(39, 39, 42, 0.8); }
+    .border-red-500\/30 { border-color: rgba(239, 68, 68, 0.3); }
+    .border-red-500\/50 { border-color: rgba(239, 68, 68, 0.5); }
+    .bg-black { background-color: #000000; }
+    .bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
+    .bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+    .bg-zinc-900 { background-color: #18181b; }
+    .bg-zinc-900\/40 { background-color: rgba(24, 24, 27, 0.4); }
+    .bg-zinc-900\/70 { background-color: rgba(24, 24, 27, 0.7); }
+    .bg-zinc-950 { background-color: #09090b; }
+    .bg-zinc-950\/70 { background-color: rgba(9, 9, 11, 0.7); }
+    .bg-zinc-950\/85 { background-color: rgba(9, 9, 11, 0.85); }
+    .bg-zinc-800 { background-color: #27272a; }
+    .bg-zinc-800\/80 { background-color: rgba(39, 39, 42, 0.8); }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-indigo-600\/20 { background-color: rgba(79, 70, 229, 0.2); }
+    .bg-indigo-500\/20 { background-color: rgba(99, 102, 241, 0.2); }
+    .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
+    .bg-red-500\/10 { background-color: rgba(239, 68, 68, 0.1); }
+    .bg-red-950\/95 { background-color: rgba(69, 10, 10, 0.95); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #6366f1, #7c3aed); }
+    .text-white { color: #ffffff; }
+    .text-zinc-100 { color: #f4f4f5; }
+    .text-zinc-200 { color: #e4e4e7; }
+    .text-zinc-300 { color: #d4d4d8; }
+    .text-zinc-400 { color: #a1a1aa; }
+    .text-zinc-500 { color: #71717a; }
+    .text-indigo-300 { color: #a5b4fc; }
+    .text-indigo-400 { color: #818cf8; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-amber-400\/90 { color: rgba(251, 191, 36, 0.9); }
+    .text-red-100 { color: #fee2e2; }
+    .text-red-400 { color: #f87171; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .backdrop-blur { backdrop-filter: blur(8px); }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); }
+    .backdrop-blur-md { backdrop-filter: blur(12px); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.4); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.45); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65); }
+    .transition { transition: all 0.2s ease; }
+    .outline-none { outline: none; }
+    .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    button, input, textarea, select { font-family: inherit; }
+    button:hover { filter: brightness(1.08); }
     .rating-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -146,7 +321,7 @@
         <!-- URL / YouTube Input (Hidden Initially) -->
         <div id="urlSourceSection" class="hidden">
           <label for="videoUrlInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Video URL or YouTube Link</label>
-          <input id="videoUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=... or https://.../video.mp4" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
+          <input id="videoUrlInput" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=... or https://.../video.mp4" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
         </div>
 
         <!-- Video Title -->
@@ -269,15 +444,47 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
 
+  <!-- Runtime Error Fallback Banner -->
+  <div id="runtimeErrorBanner" class="fixed left-4 right-4 top-4 z-[70] hidden rounded-xl border border-red-500/50 bg-red-950/95 px-4 py-3 text-sm text-red-100 shadow-2xl"></div>
+
   <script>
     (function () {
       'use strict';
 
       const STORAGE_KEY = 'ratemyreel_videos_v1';
       let videos = [];
+      let memoryVideos = [];
       let selectedSource = 'local'; // Default to Local Preview
       let selectedFile = null;
       let activeVideoId = null;
+
+      function showRuntimeError(msg) {
+        const banner = document.getElementById('runtimeErrorBanner');
+        if (!banner) return;
+        banner.textContent = 'Preview warning: ' + msg;
+        banner.classList.remove('hidden');
+      }
+
+      window.addEventListener('error', function (e) {
+        if (e && e.message) showRuntimeError(e.message);
+      });
+
+      function safeStorageGet(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeStorageSet(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
 
       // DOM elements
       const emptyState = document.getElementById('emptyState');
@@ -370,22 +577,25 @@
 
       function loadVideos() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = safeStorageGet(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed)) {
               videos = parsed;
+              return;
             }
           }
+          videos = memoryVideos.slice();
         } catch (err) {
-          videos = [];
+          videos = memoryVideos.slice();
         }
       }
 
       function saveVideos() {
         try {
           const persistable = videos.filter(function (v) { return !v.isBlob; });
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(persistable));
+          memoryVideos = persistable.slice();
+          safeStorageSet(STORAGE_KEY, JSON.stringify(persistable));
         } catch (err) {
           // Ignore storage quota errors
         }
