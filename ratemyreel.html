@@ -480,6 +480,12 @@ CREATE TABLE IF NOT EXISTS comments (
       const saveCloudApiBtn = document.getElementById('saveCloudApiBtn');
       const clearCloudApiBtn = document.getElementById('clearCloudApiBtn');
 
+      function on(el, event, handler) {
+        if (el && typeof el.addEventListener === 'function') {
+          el.addEventListener(event, handler);
+        }
+      }
+
       function escapeHtml(str) {
         return String(str || '')
           .replace(/&/g, '&amp;')
@@ -854,28 +860,30 @@ CREATE TABLE IF NOT EXISTS comments (
       }
 
       // Event Listeners
-      openPostModalBtn.addEventListener('click', openPostModal);
-      closePostModalBtn.addEventListener('click', closePostModal);
-      cancelPostModalBtn.addEventListener('click', closePostModal);
-      postModal.addEventListener('click', function (e) {
+      on(openPostModalBtn, 'click', openPostModal);
+      on(closePostModalBtn, 'click', closePostModal);
+      on(cancelPostModalBtn, 'click', closePostModal);
+      on(postModal, 'click', function (e) {
         if (e.target === postModal) closePostModal();
       });
 
-      tabLocalBtn.addEventListener('click', function () { setSourceTab('local'); });
-      tabUrlBtn.addEventListener('click', function () { setSourceTab('url'); });
+      on(tabLocalBtn, 'click', function () { setSourceTab('local'); });
+      on(tabUrlBtn, 'click', function () { setSourceTab('url'); });
 
-      videoFileInput.addEventListener('change', function () {
+      on(videoFileInput, 'change', function () {
         const file = videoFileInput.files && videoFileInput.files[0];
         selectedFile = file || null;
-        fileNameLabel.textContent = file ? file.name : 'Click to select a video file';
+        if (fileNameLabel) {
+          fileNameLabel.textContent = file ? file.name : 'Click to select a video file';
+        }
       });
 
-      postVideoForm.addEventListener('submit', async function (e) {
+      on(postVideoForm, 'submit', async function (e) {
         e.preventDefault();
-        const title = videoTitleInput.value.trim();
-        const description = videoDescInput.value.trim();
-        const creatorName = creatorNameInput.value.trim();
-        const creatorBio = creatorBioInput.value.trim();
+        const title = videoTitleInput ? videoTitleInput.value.trim() : '';
+        const description = videoDescInput ? videoDescInput.value.trim() : '';
+        const creatorName = creatorNameInput ? creatorNameInput.value.trim() : '';
+        const creatorBio = creatorBioInput ? creatorBioInput.value.trim() : '';
 
         if (!title || !creatorName) {
           showToast('Please enter a video title and your name.', 'error');
@@ -894,7 +902,7 @@ CREATE TABLE IF NOT EXISTS comments (
           url = URL.createObjectURL(selectedFile);
           isBlob = true;
         } else {
-          url = videoUrlInput.value.trim();
+          url = videoUrlInput ? videoUrlInput.value.trim() : '';
           if (!url) {
             showToast('Please enter a video URL or YouTube link.', 'error');
             return;
@@ -922,7 +930,9 @@ CREATE TABLE IF NOT EXISTS comments (
 
         postVideoForm.reset();
         selectedFile = null;
-        fileNameLabel.textContent = 'Click to select a video file';
+        if (fileNameLabel) {
+          fileNameLabel.textContent = 'Click to select a video file';
+        }
         setSourceTab('local');
         closePostModal();
 
@@ -935,22 +945,22 @@ CREATE TABLE IF NOT EXISTS comments (
         }
       });
 
-      videoGrid.addEventListener('click', function (e) {
-        const card = e.target.closest('.video-card');
+      on(videoGrid, 'click', function (e) {
+        const card = e.target && e.target.closest ? e.target.closest('.video-card') : null;
         if (card) {
           openDetailModal(card.getAttribute('data-id'));
         }
       });
 
-      sortVideosSelect.addEventListener('change', renderGrid);
-      sortCommentsSelect.addEventListener('change', renderComments);
+      on(sortVideosSelect, 'change', renderGrid);
+      on(sortCommentsSelect, 'change', renderComments);
 
-      closeDetailModalBtn.addEventListener('click', closeDetailModal);
-      detailModal.addEventListener('click', function (e) {
+      on(closeDetailModalBtn, 'click', closeDetailModal);
+      on(detailModal, 'click', function (e) {
         if (e.target === detailModal) closeDetailModal();
       });
 
-      deleteVideoBtn.addEventListener('click', async function () {
+      on(deleteVideoBtn, 'click', async function () {
         if (!activeVideoId) return;
         const targetId = activeVideoId;
         videos = videos.filter(function (v) { return v.id !== targetId; });
@@ -961,60 +971,66 @@ CREATE TABLE IF NOT EXISTS comments (
         showToast('Video deleted.');
       });
 
-      openCloudModalBtn.addEventListener('click', function () {
-        cloudApiUrlInput.value = cloudApiUrl;
+      on(openCloudModalBtn, 'click', function () {
+        if (!cloudModal) return;
+        if (cloudApiUrlInput) cloudApiUrlInput.value = cloudApiUrl;
         updateCloudStatusUI();
         cloudModal.classList.remove('hidden');
         cloudModal.classList.add('flex');
       });
 
-      closeCloudModalBtn.addEventListener('click', function () {
+      on(closeCloudModalBtn, 'click', function () {
+        if (!cloudModal) return;
         cloudModal.classList.add('hidden');
         cloudModal.classList.remove('flex');
       });
 
-      cloudModal.addEventListener('click', function (e) {
+      on(cloudModal, 'click', function (e) {
         if (e.target === cloudModal) {
           cloudModal.classList.add('hidden');
           cloudModal.classList.remove('flex');
         }
       });
 
-      saveCloudApiBtn.addEventListener('click', async function () {
-        cloudApiUrl = normalizeCloudUrl(cloudApiUrlInput.value);
+      on(saveCloudApiBtn, 'click', async function () {
+        cloudApiUrl = normalizeCloudUrl(cloudApiUrlInput ? cloudApiUrlInput.value : '');
         safeStorageSet(CLOUD_URL_KEY, cloudApiUrl);
         const ok = await fetchCloudVideos();
         renderGrid();
         if (ok) {
           showToast('Connected to Cloudflare D1!');
-          cloudModal.classList.add('hidden');
-          cloudModal.classList.remove('flex');
+          if (cloudModal) {
+            cloudModal.classList.add('hidden');
+            cloudModal.classList.remove('flex');
+          }
         } else {
           showToast('Could not reach Worker API. Check URL/CORS.', 'error');
         }
       });
 
-      clearCloudApiBtn.addEventListener('click', function () {
+      on(clearCloudApiBtn, 'click', function () {
         cloudApiUrl = '';
         isCloudConnected = false;
-        cloudApiUrlInput.value = '';
+        if (cloudApiUrlInput) cloudApiUrlInput.value = '';
         safeStorageSet(CLOUD_URL_KEY, '');
         updateCloudStatusUI();
         showToast('Switched to local browser storage.');
       });
 
-      ratingSlider.addEventListener('input', function () {
-        ratingValueDisplay.textContent = formatRating(ratingSlider.value) + ' / 10';
+      on(ratingSlider, 'input', function () {
+        if (ratingValueDisplay && ratingSlider) {
+          ratingValueDisplay.textContent = formatRating(ratingSlider.value) + ' / 10';
+        }
       });
 
-      commentForm.addEventListener('submit', async function (e) {
+      on(commentForm, 'submit', async function (e) {
         e.preventDefault();
         const video = videos.find(function (v) { return v.id === activeVideoId; });
         if (!video) return;
 
-        const author = commentAuthorInput.value.trim();
-        const text = commentTextInput.value.trim();
-        const rating = parseFloat(ratingSlider.value);
+        const author = commentAuthorInput ? commentAuthorInput.value.trim() : '';
+        const text = commentTextInput ? commentTextInput.value.trim() : '';
+        const rating = ratingSlider ? parseFloat(ratingSlider.value) : NaN;
 
         if (!author || !text || Number.isNaN(rating)) {
           showToast('Please fill in your name, rating, and comment.', 'error');
@@ -1037,8 +1053,8 @@ CREATE TABLE IF NOT EXISTS comments (
         await postCommentToCloud(video.id, newComment);
 
         commentForm.reset();
-        ratingSlider.value = '8.0';
-        ratingValueDisplay.textContent = '8.0 / 10';
+        if (ratingSlider) ratingSlider.value = '8.0';
+        if (ratingValueDisplay) ratingValueDisplay.textContent = '8.0 / 10';
         showToast('Rating (' + formatRating(rating) + '/10) posted!');
       });
 
