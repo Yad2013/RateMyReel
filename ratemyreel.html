@@ -20,6 +20,7 @@
     /* Self-contained fallback styles when external Tailwind CDN is blocked/unavailable */
     .hidden { display: none !important; }
     .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
     .grid { display: grid; }
     .fixed { position: fixed; }
     .sticky { position: sticky; }
@@ -67,9 +68,9 @@
     .space-y-5 > * + * { margin-top: 1.25rem; }
     .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
     .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flex-col { flex-direction: column; }
     @media (min-width: 640px) {
       .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sm\:grid-cols-2.grid-cols-1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
     }
     @media (min-width: 1024px) {
@@ -189,7 +190,11 @@
     .outline-none { outline: none; }
     .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .translate-x-0\.5 { transform: translateX(0.125rem); }
+    .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+    .group:hover .group-hover\:opacity-100 { opacity: 1; }
     button, input, textarea, select { font-family: inherit; }
+    button { cursor: pointer; }
     button:hover { filter: brightness(1.08); }
     .rating-slider {
       -webkit-appearance: none;
