@@ -491,7 +491,7 @@ CREATE TABLE IF NOT EXISTS comments (
       const STORAGE_KEY = 'ratemyreel_videos_v1';
       const CLOUD_URL_KEY = 'ratemyreel_cf_worker_url_v1';
       // Optional: set a default Cloudflare Worker URL here so all visitors share D1 automatically
-      const DEFAULT_CLOUD_API_URL = '';
+      const DEFAULT_CLOUD_API_URL = 'https://ratemyreel-api.YOUR-SUBDOMAIN.workers.dev';
 
       let videos = [];
       let memoryVideos = [];
