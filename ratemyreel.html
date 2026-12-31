@@ -1,297 +1,184 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RateMyReel - Video Showcase & Rating App</title>
+  <title>RateMyReel — Video Showcase & Rating App</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Inter', sans-serif;
+    /* Self-contained fallback CSS for environments where Tailwind CDN is blocked or slow */
+    :root {
+      color-scheme: dark;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
       background-color: #09090b;
       color: #f4f4f5;
-      min-height: 100vh;
-      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    /* Self-contained fallback styles when external Tailwind CDN is blocked/unavailable */
-    .hidden { display: none !important; }
-    .flex { display: flex; }
-    .inline-flex { display: inline-flex; }
-    .grid { display: grid; }
-    .fixed { position: fixed; }
-    .sticky { position: sticky; }
-    .relative { position: relative; }
-    .absolute { position: absolute; }
-    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
-    .top-0 { top: 0; }
-    .top-4 { top: 1rem; }
-    .top-2\.5 { top: 0.625rem; }
-    .right-2\.5 { right: 0.625rem; }
-    .right-4 { right: 1rem; }
-    .left-4 { left: 1rem; }
-    .bottom-5 { bottom: 1.25rem; }
-    .right-5 { right: 1.25rem; }
-    .z-10 { z-index: 10; }
-    .z-30 { z-index: 30; }
-    .z-50 { z-index: 50; }
-    .z-\[60\] { z-index: 60; }
-    .z-\[70\] { z-index: 70; }
-    .mx-auto { margin-left: auto; margin-right: auto; }
-    .mt-1 { margin-top: 0.25rem; }
-    .mt-1\.5 { margin-top: 0.375rem; }
-    .mt-2 { margin-top: 0.5rem; }
-    .mt-4 { margin-top: 1rem; }
-    .mt-6 { margin-top: 1.5rem; }
-    .mb-1 { margin-bottom: 0.25rem; }
-    .mb-1\.5 { margin-bottom: 0.375rem; }
-    .mb-2 { margin-bottom: 0.5rem; }
-    .mb-3 { margin-bottom: 0.75rem; }
-    .mb-5 { margin-bottom: 1.25rem; }
-    .mb-6 { margin-bottom: 1.5rem; }
-    .flex-1 { flex: 1 1 0%; }
-    .flex-col { flex-direction: column; }
-    .flex-wrap { flex-wrap: wrap; }
-    .items-center { align-items: center; }
-    .justify-between { justify-content: space-between; }
-    .justify-center { justify-content: center; }
-    .gap-2 { gap: 0.5rem; }
-    .gap-2\.5 { gap: 0.625rem; }
-    .gap-3 { gap: 0.75rem; }
-    .gap-4 { gap: 1rem; }
-    .gap-6 { gap: 1.5rem; }
-    .space-y-3 > * + * { margin-top: 0.75rem; }
-    .space-y-4 > * + * { margin-top: 1rem; }
-    .space-y-5 > * + * { margin-top: 1.25rem; }
-    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .flex-col { flex-direction: column; }
-    @media (min-width: 640px) {
-      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .line-clamp-1 {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    @media (min-width: 1024px) {
-      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-      .lg\:col-span-2 { grid-column: span 2 / span 2; }
-      .lg\:col-span-3 { grid-column: span 3 / span 3; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    .w-full { width: 100%; }
-    .max-w-lg { max-width: 32rem; }
-    .max-w-4xl { max-width: 56rem; }
-    .max-w-6xl { max-width: 72rem; }
-    .max-w-md { max-width: 28rem; }
-    .max-h-\[92vh\] { max-height: 92vh; }
-    .h-4 { height: 1rem; } .w-4 { width: 1rem; }
-    .h-5 { height: 1.25rem; } .w-5 { width: 1.25rem; }
-    .h-7 { height: 1.75rem; } .w-7 { width: 1.75rem; }
-    .h-8 { height: 2rem; } .w-8 { width: 2rem; }
-    .h-9 { height: 2.25rem; } .w-9 { width: 2.25rem; }
-    .h-10 { height: 2.5rem; } .w-10 { width: 2.5rem; }
-    .h-12 { height: 3rem; } .w-12 { width: 3rem; }
-    .h-16 { height: 4rem; } .w-16 { width: 4rem; }
-    .h-full { height: 100%; }
-    .aspect-video { aspect-ratio: 16 / 9; }
-    .overflow-hidden { overflow: hidden; }
-    .overflow-y-auto { overflow-y: auto; }
-    .cursor-pointer { cursor: pointer; }
-    .object-cover { object-fit: cover; }
-    .text-center { text-align: center; }
-    .rounded-lg { border-radius: 0.5rem; }
-    .rounded-xl { border-radius: 0.75rem; }
-    .rounded-2xl { border-radius: 1rem; }
-    .rounded-3xl { border-radius: 1.5rem; }
-    .rounded-full { border-radius: 9999px; }
-    .border { border: 1px solid #27272a; }
-    .border-2 { border-width: 2px; }
-    .border-dashed { border-style: dashed; }
-    .border-t { border-top: 1px solid #27272a; }
-    .border-b { border-bottom: 1px solid #27272a; }
-    .border-zinc-700 { border-color: #3f3f46; }
-    .border-zinc-800 { border-color: #27272a; }
-    .border-zinc-800\/80 { border-color: rgba(39, 39, 42, 0.8); }
-    .border-red-500\/30 { border-color: rgba(239, 68, 68, 0.3); }
-    .border-red-500\/50 { border-color: rgba(239, 68, 68, 0.5); }
-    .bg-black { background-color: #000000; }
-    .bg-black\/75 { background-color: rgba(0, 0, 0, 0.75); }
-    .bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
-    .bg-zinc-900 { background-color: #18181b; }
-    .bg-zinc-900\/40 { background-color: rgba(24, 24, 27, 0.4); }
-    .bg-zinc-900\/70 { background-color: rgba(24, 24, 27, 0.7); }
-    .bg-zinc-950 { background-color: #09090b; }
-    .bg-zinc-950\/70 { background-color: rgba(9, 9, 11, 0.7); }
-    .bg-zinc-950\/85 { background-color: rgba(9, 9, 11, 0.85); }
-    .bg-zinc-800 { background-color: #27272a; }
-    .bg-zinc-800\/80 { background-color: rgba(39, 39, 42, 0.8); }
-    .bg-indigo-600 { background-color: #4f46e5; }
-    .bg-indigo-600\/20 { background-color: rgba(79, 70, 229, 0.2); }
-    .bg-indigo-500\/20 { background-color: rgba(99, 102, 241, 0.2); }
-    .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
-    .bg-red-500\/10 { background-color: rgba(239, 68, 68, 0.1); }
-    .bg-red-950\/95 { background-color: rgba(69, 10, 10, 0.95); }
-    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #6366f1, #7c3aed); }
-    .text-white { color: #ffffff; }
-    .text-zinc-100 { color: #f4f4f5; }
-    .text-zinc-200 { color: #e4e4e7; }
-    .text-zinc-300 { color: #d4d4d8; }
-    .text-zinc-400 { color: #a1a1aa; }
-    .text-zinc-500 { color: #71717a; }
-    .text-indigo-300 { color: #a5b4fc; }
-    .text-indigo-400 { color: #818cf8; }
-    .text-amber-400 { color: #fbbf24; }
-    .text-amber-400\/90 { color: rgba(251, 191, 36, 0.9); }
-    .text-red-100 { color: #fee2e2; }
-    .text-red-400 { color: #f87171; }
-    .text-xs { font-size: 0.75rem; line-height: 1rem; }
-    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .text-base { font-size: 1rem; line-height: 1.5rem; }
-    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-    .font-medium { font-weight: 500; }
-    .font-semibold { font-weight: 600; }
-    .font-bold { font-weight: 700; }
-    .uppercase { text-transform: uppercase; }
-    .tracking-wider { letter-spacing: 0.05em; }
-    .tracking-tight { letter-spacing: -0.025em; }
-    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
-    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
-    .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
-    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
-    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
-    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
-    .py-20 { padding-top: 5rem; padding-bottom: 5rem; }
-    .p-1 { padding: 0.25rem; }
-    .p-1\.5 { padding: 0.375rem; }
-    .p-4 { padding: 1rem; }
-    .p-5 { padding: 1.25rem; }
-    .p-6 { padding: 1.5rem; }
-    .pt-3 { padding-top: 0.75rem; }
-    .backdrop-blur { backdrop-filter: blur(8px); }
-    .backdrop-blur-sm { backdrop-filter: blur(4px); }
-    .backdrop-blur-md { backdrop-filter: blur(12px); }
-    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.4); }
-    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.45); }
-    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65); }
-    .transition { transition: all 0.2s ease; }
-    .outline-none { outline: none; }
-    .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .translate-x-0\.5 { transform: translateX(0.125rem); }
-    .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
-    .group:hover .group-hover\:opacity-100 { opacity: 1; }
-    button, input, textarea, select { font-family: inherit; }
-    button { cursor: pointer; }
-    button:hover { filter: brightness(1.08); }
-    .rating-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 8px;
-      border-radius: 9999px;
-      background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%);
-      outline: none;
+    #app-shell button,
+    #app-shell input,
+    #app-shell select,
+    #app-shell textarea {
+      font-family: inherit;
     }
-    .rating-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 9999px;
-      background: #ffffff;
-      border: 3px solid #6366f1;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    #app-shell button {
       cursor: pointer;
     }
-    .rating-slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 9999px;
-      background: #ffffff;
-      border: 3px solid #6366f1;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
-      cursor: pointer;
+    #app-shell .video-card:hover .group-hover\:scale-105 {
+      transform: scale(1.05);
+    }
+    #app-shell .video-card:hover .group-hover\:opacity-100 {
+      opacity: 1;
+    }
+    #app-shell .video-card:hover .group-hover\:translate-x-0\.5 {
+      transform: translateX(0.125rem);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(0, 0, 0, 0.78);
+      padding: 1rem;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.hidden {
+      display: none;
+    }
+    .modal-backdrop.flex {
+      display: flex;
+    }
+    .app-toast {
+      background-color: #18181b;
+      border: 1px solid #3f3f46;
+      color: #f4f4f5;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+    .app-toast.error {
+      border-color: rgba(244, 63, 94, 0.55);
+      background-color: rgba(136, 19, 55, 0.92);
+      color: #ffe4e6;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
-  <!-- Header -->
-  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+<body id="app-shell" class="min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
       <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/20">
-          <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 shadow-lg shadow-indigo-500/20">
+          <svg class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-bold tracking-tight text-white">RateMyReel</h1>
-          <p class="text-xs text-zinc-400">Share videos &amp; rate out of 10</p>
+          <h1 class="text-lg font-bold tracking-tight text-white sm:text-xl">RateMyReel</h1>
+          <p class="text-xs text-zinc-400">Share reels, discover creators &amp; rate 0.0–10.0</p>
         </div>
       </div>
 
-      <button id="openPostModalBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-500 active:scale-95">
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-        </svg>
-        Post Video
-      </button>
+      <div class="flex items-center gap-3">
+        <select id="sortVideosSelect" aria-label="Sort videos" class="rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm font-medium text-zinc-200 outline-none transition hover:border-zinc-700 focus:border-indigo-500">
+          <option value="newest">Newest First</option>
+          <option value="highest">Highest Rated</option>
+          <option value="lowest">Lowest Rated</option>
+          <option value="mostReviewed">Most Reviewed</option>
+        </select>
+
+        <button id="openPostModalBtn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-500 active:scale-95">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Post Video
+        </button>
+
+        <button id="openCloudModalBtn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-indigo-500 hover:text-white">
+          <span id="cloudStatusDot" class="h-2 w-2 rounded-full bg-amber-400"></span>
+          Cloud DB
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-    <!-- Sort & Count Bar -->
-    <div id="toolbar" class="mb-6 hidden flex-wrap items-center justify-between gap-4">
-      <p id="videoCount" class="text-sm font-medium text-zinc-400">0 videos</p>
-      <div class="flex items-center gap-2">
-        <label for="sortVideosSelect" class="text-xs font-medium text-zinc-400">Sort by:</label>
-        <select id="sortVideosSelect" class="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 outline-none focus:border-indigo-500">
-          <option value="newest">Newest</option>
-          <option value="highest">Highest Rated</option>
-          <option value="most-reviewed">Most Reviewed</option>
-        </select>
-      </div>
-    </div>
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <!-- Runtime Error Fallback Banner -->
+    <div id="runtimeErrorBanner" class="mb-6 hidden rounded-2xl border border-rose-500/40 bg-rose-950/50 px-4 py-3 text-sm text-rose-200"></div>
 
-    <!-- Empty State -->
-    <section id="emptyState" class="flex flex-col items-center justify-center rounded-3xl border border-dashed border-zinc-800 bg-zinc-900/40 px-6 py-20 text-center">
-      <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-zinc-800/80 text-indigo-400">
-        <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-        </svg>
+    <!-- Stats Strip -->
+    <section class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-4">
+        <p class="text-xs font-medium uppercase tracking-wider text-zinc-400">Total Reels</p>
+        <p id="statTotalVideos" class="mt-1 text-2xl font-bold text-white">0</p>
       </div>
-      <h2 class="text-xl font-bold text-white">No videos posted yet</h2>
-      <p class="mt-2 max-w-md text-sm text-zinc-400">Be the first to share a video and introduce yourself so others can rate it out of 10 and leave comments.</p>
-      <button id="emptyPostBtn" type="button" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-500 active:scale-95">
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-        </svg>
-        Post the First Video
-      </button>
+      <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-4">
+        <p class="text-xs font-medium uppercase tracking-wider text-zinc-400">Total Ratings</p>
+        <p id="statTotalRatings" class="mt-1 text-2xl font-bold text-white">0</p>
+      </div>
+      <div class="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-4">
+        <p class="text-xs font-medium uppercase tracking-wider text-zinc-400">Average Score</p>
+        <p id="statAvgRating" class="mt-1 text-2xl font-bold text-indigo-400">—</p>
+      </div>
     </section>
 
     <!-- Video Grid -->
     <section id="videoGrid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden rounded-3xl border border-dashed border-zinc-800 bg-zinc-900/30 px-6 py-16 text-center">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-800/80 text-zinc-400">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <h2 class="text-lg font-semibold text-white">No reels yet</h2>
+      <p class="mx-auto mt-1 max-w-md text-sm text-zinc-400">
+        Click <span class="font-medium text-zinc-200">Post Video</span> to upload a local video file or paste a direct video / YouTube link, or connect <span class="font-medium text-zinc-200">Cloud DB</span> to load shared reels.
+      </p>
+    </div>
   </main>
 
   <!-- Post Video Modal -->
-  <div id="postModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl">
+  <div id="postModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+    <div class="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl">
       <div class="mb-5 flex items-center justify-between">
-        <h2 class="text-xl font-bold text-white">Post a Video</h2>
+        <div>
+          <h2 id="postModalTitle" class="text-xl font-bold text-white">Post a New Reel</h2>
+          <p class="text-xs text-zinc-400">Creator and reviewer names keep their exact capitalization</p>
+        </div>
         <button id="closePostModalBtn" type="button" class="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-800 hover:text-white" aria-label="Close modal">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -299,86 +186,79 @@
         </button>
       </div>
 
-      <form id="postVideoForm" class="space-y-4">
-        <!-- Video Source Toggle: Local Preview is Default -->
-        <div>
-          <label class="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-400">Video Source</label>
-          <div class="grid grid-cols-2 gap-2 rounded-xl bg-zinc-950 p-1">
-            <button id="tabLocalBtn" type="button" class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white transition">Local Preview</button>
-            <button id="tabUrlBtn" type="button" class="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-400 transition hover:text-white">URL / YouTube</button>
-          </div>
-        </div>
+      <!-- Source Tabs -->
+      <div class="mb-5 grid grid-cols-2 gap-2 rounded-xl bg-zinc-950 p-1">
+        <button id="tabLocalBtn" type="button" class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white transition">
+          Local Preview
+        </button>
+        <button id="tabUrlBtn" type="button" class="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-400 transition hover:text-white">
+          URL / YouTube
+        </button>
+      </div>
 
-        <!-- Local File Upload (Default Visible) -->
-        <div id="localSourceSection">
-          <label for="videoFileInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Upload Video File</label>
-          <label for="videoFileInput" class="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-zinc-700 bg-zinc-950/60 px-4 py-6 text-center transition hover:border-indigo-500">
+      <form id="postVideoForm" class="space-y-4">
+        <div id="localSourceFields">
+          <label for="videoFileInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-zinc-700 bg-zinc-950/60 px-4 py-7 text-center transition hover:border-indigo-500">
             <svg class="mb-2 h-8 w-8 text-indigo-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
             <span id="fileNameLabel" class="text-sm font-medium text-zinc-200">Click to select a video file</span>
-            <span class="mt-1 text-xs text-zinc-500">MP4, WebM, MOV, MPEG, MPG, AVI, MKV, WMV, FLV, 3GP, M4V, OGV, TS &amp; more</span>
-            <input id="videoFileInput" type="file" accept="video/*,.mp4,.webm,.mov,.mpeg,.mpg,.mpe,.avi,.mkv,.wmv,.flv,.3gp,.3g2,.m4v,.ogv,.ogg,.ts,.mts,.m2ts,.vob,.asf" class="hidden" />
+            <span class="mt-1 text-xs text-zinc-500">MP4, WebM, MOV, MPEG, MPG, AVI, MKV, WMV, FLV, 3GP, M4V, OGV, TS</span>
+            <input id="videoFileInput" type="file" class="hidden" accept="video/*,.mp4,.webm,.mov,.mpeg,.mpg,.mpe,.avi,.mkv,.wmv,.flv,.3gp,.3g2,.m4v,.ogv,.ogg,.ts,.mts,.m2ts,.vob,.asf" />
           </label>
-          <p class="mt-1.5 text-xs text-amber-400/90">Note: Local files play during this session. Use a URL for permanent playback across reloads.</p>
         </div>
 
-        <!-- URL / YouTube Input (Hidden Initially) -->
-        <div id="urlSourceSection" class="hidden">
+        <div id="urlSourceFields" class="hidden">
           <label for="videoUrlInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Video URL or YouTube Link</label>
-          <input id="videoUrlInput" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=... or https://.../video.mp4" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
+          <input id="videoUrlInput" type="text" placeholder="https://www.youtube.com/watch?v=... or https://.../video.mp4" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
         </div>
 
-        <!-- Video Title -->
         <div>
-          <label for="videoTitleInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Video Title</label>
-          <input id="videoTitleInput" type="text" required placeholder="Give your video a title" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
+          <label for="videoTitleInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Title *</label>
+          <input id="videoTitleInput" type="text" required placeholder="Give your reel a catchy title" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
         </div>
 
-        <!-- Description -->
-        <div>
-          <label for="videoDescInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Description (optional)</label>
-          <textarea id="videoDescInput" rows="2" placeholder="What is this video about?" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500"></textarea>
-        </div>
-
-        <hr class="border-zinc-800" />
-
-        <!-- Creator Info -->
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label for="creatorNameInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Your Name</label>
-            <input id="creatorNameInput" type="text" required placeholder="Your Name" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
+            <label for="creatorNameInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Creator Name *</label>
+            <input id="creatorNameInput" type="text" required placeholder="e.g. Yad" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
           </div>
           <div>
-            <label for="creatorBioInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Short Bio (optional)</label>
-            <input id="creatorBioInput" type="text" placeholder="Creator, filmmaker, gamer..." class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
+            <label for="creatorBioInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Creator Tag / Bio</label>
+            <input id="creatorBioInput" type="text" placeholder="e.g. Filmmaker & Editor" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
           </div>
         </div>
 
-        <button type="submit" class="w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:bg-indigo-500 active:scale-[0.99]">
-          Publish Video
-        </button>
+        <div>
+          <label for="videoDescInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Description</label>
+          <textarea id="videoDescInput" rows="3" placeholder="Tell viewers what to look for..." class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button id="cancelPostModalBtn" type="button" class="rounded-xl border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:bg-zinc-800">
+            Cancel
+          </button>
+          <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500">
+            Publish Reel
+          </button>
+        </div>
       </form>
     </div>
   </div>
 
   <!-- Video Detail & Rating Modal -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900 shadow-2xl">
-      <!-- Top Bar -->
-      <div class="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-800 bg-zinc-900/95 px-5 py-3.5 backdrop-blur">
-        <div class="flex items-center gap-3">
-          <div id="detailAvatar" class="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white"></div>
-          <div>
-            <p id="detailCreatorName" class="text-sm font-semibold text-white"></p>
-            <p id="detailCreatorBio" class="text-xs text-zinc-400"></p>
-          </div>
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl">
+      <div class="mb-4 flex items-start justify-between gap-4">
+        <div>
+          <h2 id="detailTitle" class="text-xl font-bold text-white sm:text-2xl"></h2>
+          <p id="detailCreatorLine" class="mt-1 text-sm text-zinc-400"></p>
         </div>
         <div class="flex items-center gap-2">
-          <button id="deleteVideoBtn" type="button" class="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-400 transition hover:bg-red-500/20">
+          <button id="deleteVideoBtn" type="button" class="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20">
             Delete
           </button>
-          <button id="closeDetailModalBtn" type="button" class="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-800 hover:text-white" aria-label="Close modal">
+          <button id="closeDetailModalBtn" type="button" class="rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-800 hover:text-white" aria-label="Close detail modal">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -386,61 +266,112 @@
         </div>
       </div>
 
-      <!-- Player -->
-      <div id="detailPlayerContainer" class="aspect-video w-full bg-black"></div>
+      <!-- Player Container -->
+      <div id="detailPlayerContainer" class="mb-5 aspect-video w-full overflow-hidden rounded-2xl bg-black"></div>
 
-      <!-- Details & Comments -->
-      <div class="grid grid-cols-1 gap-6 p-5 lg:grid-cols-5">
-        <!-- Left: Info + Rate Form -->
-        <div class="space-y-5 lg:col-span-2">
-          <div>
-            <div class="mb-2 flex items-center gap-2">
-              <span id="detailAvgBadge" class="inline-flex items-center rounded-lg bg-amber-500/15 px-2.5 py-1 text-sm font-bold text-amber-400"></span>
-              <span id="detailReviewCount" class="text-xs text-zinc-400"></span>
-            </div>
-            <h2 id="detailTitle" class="text-xl font-bold text-white"></h2>
-            <p id="detailDesc" class="mt-2 text-sm leading-relaxed text-zinc-400"></p>
-          </div>
+      <p id="detailDescription" class="mb-6 text-sm leading-relaxed text-zinc-300"></p>
 
-          <form id="commentForm" class="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-950/70 p-4">
-            <h3 class="text-sm font-bold text-white">Rate &amp; Comment</h3>
-            <div>
-              <label for="commentAuthorInput" class="mb-1 block text-xs font-medium text-zinc-400">Your Name</label>
-              <input id="commentAuthorInput" type="text" required placeholder="Your Name" class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
-            </div>
-            <div>
-              <div class="mb-2 flex items-center justify-between">
-                <label for="ratingSlider" class="text-xs font-medium text-zinc-400">Your Rating</label>
-                <span id="ratingValueDisplay" class="rounded-md bg-indigo-500/20 px-2 py-0.5 text-sm font-bold text-indigo-300">8.0 / 10</span>
-              </div>
-              <input id="ratingSlider" type="range" min="0" max="10" step="0.1" value="8.0" class="rating-slider w-full cursor-pointer" />
-              <div class="mt-1 flex justify-between text-[10px] text-zinc-500">
-                <span>0.0</span>
-                <span>5.0</span>
-                <span>10.0</span>
-              </div>
-            </div>
-            <div>
-              <label for="commentTextInput" class="mb-1 block text-xs font-medium text-zinc-400">Comment</label>
-              <textarea id="commentTextInput" rows="3" required placeholder="Share your thoughts about this video..." class="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500"></textarea>
-            </div>
-            <button type="submit" class="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 active:scale-[0.99]">
-              Post Rating &amp; Comment
-            </button>
-          </form>
+      <!-- Rating & Comment Form -->
+      <div class="mb-6 rounded-2xl border border-zinc-800 bg-zinc-950/70 p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-semibold text-white">Leave a Rating &amp; Review</h3>
+          <span id="detailAvgBadge" class="rounded-full bg-indigo-500/15 px-3 py-1 text-sm font-bold text-indigo-300">No ratings yet</span>
         </div>
 
-        <!-- Right: Reviews List -->
-        <div class="lg:col-span-3">
-          <div class="mb-3 flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white">Ratings &amp; Comments</h3>
-            <select id="sortCommentsSelect" class="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-indigo-500">
-              <option value="newest">Newest</option>
-              <option value="highest">Highest Rating</option>
-              <option value="lowest">Lowest Rating</option>
-            </select>
+        <form id="commentForm" class="space-y-4">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="commentAuthorInput" class="mb-1.5 block text-xs font-medium text-zinc-400">Your Name *</label>
+              <input id="commentAuthorInput" type="text" required placeholder="e.g. Alex" class="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <div class="mb-1.5 flex items-center justify-between text-xs font-medium">
+                <label for="ratingSlider" class="text-zinc-400">Rating (0.0 – 10.0)</label>
+                <span id="ratingValueDisplay" class="font-bold text-indigo-400">8.0 / 10</span>
+              </div>
+              <input id="ratingSlider" type="range" min="0" max="10" step="0.1" value="8.0" class="h-2 w-full cursor-pointer accent-indigo-500" />
+            </div>
           </div>
-          <div id="commentsList" class="space-y-3"></div>
+
+          <div>
+            <label for="commentTextInput" class="mb-1.5 block text-xs font-medium text-zinc-400">Comment *</label>
+            <textarea id="commentTextInput" rows="2" required placeholder="Share feedback on pacing, editing, audio..." class="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500"></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500">
+              Submit Rating
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Comments List -->
+      <div>
+        <div class="mb-3 flex items-center justify-between">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-zinc-400">Reviews</h3>
+          <select id="sortCommentsSelect" aria-label="Sort comments" class="rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-xs text-zinc-300 outline-none focus:border-indigo-500">
+            <option value="newest">Newest</option>
+            <option value="highest">Highest Rating</option>
+            <option value="lowest">Lowest Rating</option>
+          </select>
+        </div>
+        <div id="commentsList" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cloudflare D1 Settings Modal -->
+  <div id="cloudModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
+    <div class="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <h2 id="cloudModalTitle" class="text-xl font-bold text-white">Cloudflare D1 Database</h2>
+          <p class="text-xs text-zinc-400">Share videos, ratings &amp; comments with everyone</p>
+        </div>
+        <button id="closeCloudModalBtn" type="button" class="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-800 hover:text-white" aria-label="Close modal">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="cloudApiUrlInput" class="mb-1.5 block text-sm font-medium text-zinc-300">Cloudflare Worker API URL</label>
+          <input id="cloudApiUrlInput" type="text" placeholder="https://ratemyreel-api.your-subdomain.workers.dev" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-indigo-500" />
+          <p id="cloudModeHint" class="mt-1.5 text-xs text-zinc-400">Currently using local browser storage fallback.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="saveCloudApiBtn" type="button" class="flex-1 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500">
+            Connect &amp; Sync
+          </button>
+          <button id="clearCloudApiBtn" type="button" class="rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-zinc-300 transition hover:bg-zinc-800">
+            Use Local Only
+          </button>
+        </div>
+
+        <div class="rounded-xl border border-zinc-800 bg-zinc-950/80 p-3.5 text-xs text-zinc-300">
+          <p class="mb-1.5 font-semibold text-white">D1 Schema (run in Cloudflare D1 console):</p>
+          <pre class="overflow-x-auto text-[11px] text-indigo-300">CREATE TABLE IF NOT EXISTS videos (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT,
+  creator_name TEXT NOT NULL,
+  creator_bio TEXT,
+  url TEXT NOT NULL,
+  type TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS comments (
+  id TEXT PRIMARY KEY,
+  video_id TEXT NOT NULL,
+  author TEXT NOT NULL,
+  rating REAL NOT NULL,
+  text TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);</pre>
         </div>
       </div>
     </div>
@@ -449,83 +380,88 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
 
-  <!-- Runtime Error Fallback Banner -->
-  <div id="runtimeErrorBanner" class="fixed left-4 right-4 top-4 z-[70] hidden rounded-xl border border-red-500/50 bg-red-950/95 px-4 py-3 text-sm text-red-100 shadow-2xl"></div>
-
   <script>
     (function () {
       'use strict';
 
       const STORAGE_KEY = 'ratemyreel_videos_v1';
+      const CLOUD_URL_KEY = 'ratemyreel_cf_worker_url_v1';
+      // Optional: set a default Cloudflare Worker URL here so all visitors share D1 automatically
+      const DEFAULT_CLOUD_API_URL = '';
+
       let videos = [];
       let memoryVideos = [];
-      let selectedSource = 'local'; // Default to Local Preview
+      let memoryPrefs = {};
+      let selectedSource = 'local';
       let selectedFile = null;
       let activeVideoId = null;
+      let cloudApiUrl = '';
+      let isCloudConnected = false;
 
-      function showRuntimeError(msg) {
-        const banner = document.getElementById('runtimeErrorBanner');
-        if (!banner) return;
-        banner.textContent = 'Preview warning: ' + msg;
-        banner.classList.remove('hidden');
-      }
-
-      window.addEventListener('error', function (e) {
-        if (e && e.message) showRuntimeError(e.message);
-      });
-
+      // Sandbox-safe storage wrappers
       function safeStorageGet(key) {
         try {
           return window.localStorage.getItem(key);
         } catch (err) {
-          return null;
+          return Object.prototype.hasOwnProperty.call(memoryPrefs, key) ? memoryPrefs[key] : null;
         }
       }
 
       function safeStorageSet(key, value) {
         try {
           window.localStorage.setItem(key, value);
-          return true;
         } catch (err) {
-          return false;
+          memoryPrefs[key] = value;
         }
       }
 
-      // DOM elements
-      const emptyState = document.getElementById('emptyState');
-      const toolbar = document.getElementById('toolbar');
-      const videoCount = document.getElementById('videoCount');
+      function showRuntimeError(message) {
+        const banner = document.getElementById('runtimeErrorBanner');
+        if (!banner) return;
+        banner.textContent = message;
+        banner.classList.remove('hidden');
+      }
+
+      window.addEventListener('error', function (event) {
+        if (event && event.message) {
+          showRuntimeError('Runtime notice: ' + event.message);
+        }
+      });
+
+      // DOM references
       const videoGrid = document.getElementById('videoGrid');
+      const emptyState = document.getElementById('emptyState');
       const sortVideosSelect = document.getElementById('sortVideosSelect');
+      const statTotalVideos = document.getElementById('statTotalVideos');
+      const statTotalRatings = document.getElementById('statTotalRatings');
+      const statAvgRating = document.getElementById('statAvgRating');
 
       const postModal = document.getElementById('postModal');
       const openPostModalBtn = document.getElementById('openPostModalBtn');
-      const emptyPostBtn = document.getElementById('emptyPostBtn');
       const closePostModalBtn = document.getElementById('closePostModalBtn');
-      const postVideoForm = document.getElementById('postVideoForm');
+      const cancelPostModalBtn = document.getElementById('cancelPostModalBtn');
       const tabLocalBtn = document.getElementById('tabLocalBtn');
       const tabUrlBtn = document.getElementById('tabUrlBtn');
-      const localSourceSection = document.getElementById('localSourceSection');
-      const urlSourceSection = document.getElementById('urlSourceSection');
+      const localSourceFields = document.getElementById('localSourceFields');
+      const urlSourceFields = document.getElementById('urlSourceFields');
       const videoFileInput = document.getElementById('videoFileInput');
       const fileNameLabel = document.getElementById('fileNameLabel');
       const videoUrlInput = document.getElementById('videoUrlInput');
       const videoTitleInput = document.getElementById('videoTitleInput');
-      const videoDescInput = document.getElementById('videoDescInput');
       const creatorNameInput = document.getElementById('creatorNameInput');
       const creatorBioInput = document.getElementById('creatorBioInput');
+      const videoDescInput = document.getElementById('videoDescInput');
+      const postVideoForm = document.getElementById('postVideoForm');
 
       const detailModal = document.getElementById('detailModal');
       const closeDetailModalBtn = document.getElementById('closeDetailModalBtn');
       const deleteVideoBtn = document.getElementById('deleteVideoBtn');
-      const detailAvatar = document.getElementById('detailAvatar');
-      const detailCreatorName = document.getElementById('detailCreatorName');
-      const detailCreatorBio = document.getElementById('detailCreatorBio');
-      const detailPlayerContainer = document.getElementById('detailPlayerContainer');
-      const detailAvgBadge = document.getElementById('detailAvgBadge');
-      const detailReviewCount = document.getElementById('detailReviewCount');
       const detailTitle = document.getElementById('detailTitle');
-      const detailDesc = document.getElementById('detailDesc');
+      const detailCreatorLine = document.getElementById('detailCreatorLine');
+      const detailPlayerContainer = document.getElementById('detailPlayerContainer');
+      const detailDescription = document.getElementById('detailDescription');
+      const detailAvgBadge = document.getElementById('detailAvgBadge');
+
       const commentForm = document.getElementById('commentForm');
       const commentAuthorInput = document.getElementById('commentAuthorInput');
       const ratingSlider = document.getElementById('ratingSlider');
@@ -535,49 +471,59 @@
       const commentsList = document.getElementById('commentsList');
       const toastContainer = document.getElementById('toastContainer');
 
-      // Helpers
-      function showToast(message, type) {
+      const openCloudModalBtn = document.getElementById('openCloudModalBtn');
+      const cloudStatusDot = document.getElementById('cloudStatusDot');
+      const cloudModal = document.getElementById('cloudModal');
+      const closeCloudModalBtn = document.getElementById('closeCloudModalBtn');
+      const cloudApiUrlInput = document.getElementById('cloudApiUrlInput');
+      const cloudModeHint = document.getElementById('cloudModeHint');
+      const saveCloudApiBtn = document.getElementById('saveCloudApiBtn');
+      const clearCloudApiBtn = document.getElementById('clearCloudApiBtn');
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatRating(val) {
+        const num = Number(val);
+        if (Number.isNaN(num)) return '0.0';
+        return Math.max(0, Math.min(10, num)).toFixed(1);
+      }
+
+      function getAverageRating(video) {
+        const comments = Array.isArray(video.comments) ? video.comments : [];
+        if (!comments.length) return null;
+        const sum = comments.reduce(function (acc, c) {
+          const r = Number(c.rating);
+          return acc + (Number.isNaN(r) ? 0 : r);
+        }, 0);
+        return sum / comments.length;
+      }
+
+      function extractYouTubeId(url) {
+        if (!url) return null;
+        const match = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        return match ? match[1] : null;
+      }
+
+      function showToast(message, variant) {
+        if (!toastContainer) return;
         const toast = document.createElement('div');
-        const colors = type === 'error'
-          ? 'border-red-500/40 bg-red-950/90 text-red-200'
-          : 'border-indigo-500/40 bg-zinc-900/95 text-zinc-100';
-        toast.className = `rounded-xl border px-4 py-2.5 text-sm font-medium shadow-xl backdrop-blur transition-all duration-300 ${colors}`;
+        toast.className = 'app-toast' + (variant === 'error' ? ' error' : '');
         toast.textContent = message;
         toastContainer.appendChild(toast);
         setTimeout(function () {
           toast.style.opacity = '0';
-          toast.style.transform = 'translateY(8px)';
-          setTimeout(function () { toast.remove(); }, 300);
-        }, 2800);
-      }
-
-      function escapeHtml(str) {
-        const div = document.createElement('div');
-        div.textContent = str == null ? '' : String(str);
-        return div.innerHTML;
-      }
-
-      function getInitials(name) {
-        const parts = (name || '').trim().split(/\s+/).filter(Boolean);
-        if (parts.length === 0) return '?';
-        if (parts.length === 1) return parts[0].slice(0, 2);
-        return parts[0][0] + parts[parts.length - 1][0];
-      }
-
-      function getYouTubeId(url) {
-        if (!url) return null;
-        const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-        return match ? match[1] : null;
-      }
-
-      function getAverageRating(video) {
-        if (!video.comments || video.comments.length === 0) return null;
-        const sum = video.comments.reduce(function (acc, c) { return acc + Number(c.rating); }, 0);
-        return sum / video.comments.length;
-      }
-
-      function formatRating(num) {
-        return Number(num).toFixed(1);
+          toast.style.transition = 'opacity 250ms ease';
+          setTimeout(function () {
+            toast.remove();
+          }, 260);
+        }, 3200);
       }
 
       function loadVideos() {
@@ -587,13 +533,14 @@
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed)) {
               videos = parsed;
+              memoryVideos = parsed.slice();
               return;
             }
           }
-          videos = memoryVideos.slice();
         } catch (err) {
-          videos = memoryVideos.slice();
+          // Fallback to in-memory cache
         }
+        videos = memoryVideos.slice();
       }
 
       function saveVideos() {
@@ -606,23 +553,229 @@
         }
       }
 
+      function normalizeCloudUrl(url) {
+        return (url || '').trim().replace(/\/+$/, '');
+      }
+
+      function updateCloudStatusUI() {
+        if (!cloudStatusDot || !cloudModeHint) return;
+        if (cloudApiUrl && isCloudConnected) {
+          cloudStatusDot.className = 'h-2 w-2 rounded-full bg-emerald-400';
+          cloudModeHint.textContent = 'Connected to Cloudflare D1: ' + cloudApiUrl;
+        } else if (cloudApiUrl) {
+          cloudStatusDot.className = 'h-2 w-2 rounded-full bg-amber-400';
+          cloudModeHint.textContent = 'Configured (' + cloudApiUrl + ') — falling back to local cache if unreachable.';
+        } else {
+          cloudStatusDot.className = 'h-2 w-2 rounded-full bg-zinc-500';
+          cloudModeHint.textContent = 'Local browser storage only. Add a Cloudflare Worker URL to share videos globally.';
+        }
+      }
+
+      async function fetchCloudVideos() {
+        if (!cloudApiUrl) {
+          isCloudConnected = false;
+          updateCloudStatusUI();
+          return false;
+        }
+        try {
+          const res = await fetch(cloudApiUrl + '/api/videos', { headers: { 'Accept': 'application/json' } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (Array.isArray(data.videos) ? data.videos : null);
+          if (!list) throw new Error('Invalid response format');
+          videos = list.map(function (v) {
+            return {
+              id: String(v.id),
+              title: v.title || '',
+              description: v.description || '',
+              creatorName: v.creatorName || v.creator_name || 'Creator',
+              creatorBio: v.creatorBio || v.creator_bio || '',
+              url: v.url || '',
+              type: v.type || 'url',
+              isBlob: false,
+              createdAt: Number(v.createdAt || v.created_at || Date.now()),
+              comments: Array.isArray(v.comments) ? v.comments : []
+            };
+          });
+          isCloudConnected = true;
+          saveVideos();
+          updateCloudStatusUI();
+          return true;
+        } catch (err) {
+          isCloudConnected = false;
+          updateCloudStatusUI();
+          return false;
+        }
+      }
+
+      async function publishVideoToCloud(video) {
+        if (!cloudApiUrl || video.isBlob) return false;
+        try {
+          const res = await fetch(cloudApiUrl + '/api/videos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(video)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          isCloudConnected = true;
+          updateCloudStatusUI();
+          return true;
+        } catch (err) {
+          isCloudConnected = false;
+          updateCloudStatusUI();
+          return false;
+        }
+      }
+
+      async function postCommentToCloud(videoId, comment) {
+        if (!cloudApiUrl) return false;
+        try {
+          const res = await fetch(cloudApiUrl + '/api/videos/' + encodeURIComponent(videoId) + '/comments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(comment)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          isCloudConnected = true;
+          updateCloudStatusUI();
+          return true;
+        } catch (err) {
+          isCloudConnected = false;
+          updateCloudStatusUI();
+          return false;
+        }
+      }
+
+      async function deleteVideoFromCloud(videoId) {
+        if (!cloudApiUrl) return false;
+        try {
+          const res = await fetch(cloudApiUrl + '/api/videos/' + encodeURIComponent(videoId), {
+            method: 'DELETE'
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          isCloudConnected = true;
+          updateCloudStatusUI();
+          return true;
+        } catch (err) {
+          isCloudConnected = false;
+          updateCloudStatusUI();
+          return false;
+        }
+      }
+
+      function updateStats() {
+        const totalVideos = videos.length;
+        let totalRatings = 0;
+        let ratingSum = 0;
+
+        videos.forEach(function (v) {
+          const comments = Array.isArray(v.comments) ? v.comments : [];
+          comments.forEach(function (c) {
+            const r = Number(c.rating);
+            if (!Number.isNaN(r)) {
+              totalRatings += 1;
+              ratingSum += r;
+            }
+          });
+        });
+
+        statTotalVideos.textContent = String(totalVideos);
+        statTotalRatings.textContent = String(totalRatings);
+        statAvgRating.textContent = totalRatings > 0 ? formatRating(ratingSum / totalRatings) : '—';
+      }
+
+      function getSortedVideos() {
+        const mode = sortVideosSelect ? sortVideosSelect.value : 'newest';
+        const copy = videos.slice();
+
+        copy.sort(function (a, b) {
+          const avgA = getAverageRating(a);
+          const avgB = getAverageRating(b);
+          const countA = Array.isArray(a.comments) ? a.comments.length : 0;
+          const countB = Array.isArray(b.comments) ? b.comments.length : 0;
+
+          if (mode === 'highest') {
+            return (avgB === null ? -1 : avgB) - (avgA === null ? -1 : avgA);
+          }
+          if (mode === 'lowest') {
+            return (avgA === null ? 999 : avgA) - (avgB === null ? 999 : avgB);
+          }
+          if (mode === 'mostReviewed') {
+            return countB - countA;
+          }
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+        return copy;
+      }
+
+      function renderGrid() {
+        updateStats();
+        const sorted = getSortedVideos();
+
+        if (!sorted.length) {
+          videoGrid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        videoGrid.innerHTML = sorted.map(function (video) {
+          const avg = getAverageRating(video);
+          const count = Array.isArray(video.comments) ? video.comments.length : 0;
+          const ytId = extractYouTubeId(video.url);
+          const thumbHtml = ytId
+            ? '<img src="https://img.youtube.com/vi/' + escapeHtml(ytId) + '/hqdefault.jpg" alt="' + escapeHtml(video.title) + '" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />'
+            : '<div class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-zinc-800 via-zinc-900 to-indigo-950/60 text-zinc-400">' +
+                '<svg class="h-10 w-10 text-indigo-400/80" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>' +
+                '<span class="mt-2 text-xs font-medium uppercase tracking-wider text-zinc-400">' + (video.isBlob ? 'Local File' : 'Video Reel') + '</span>' +
+              '</div>';
+
+          const badgeText = avg !== null ? formatRating(avg) + ' / 10' : 'Unrated';
+
+          return (
+            '<article data-id="' + escapeHtml(video.id) + '" class="video-card group cursor-pointer overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-900/70 transition hover:-translate-y-0.5 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-950/30">' +
+              '<div class="relative aspect-video w-full overflow-hidden bg-zinc-950">' +
+                thumbHtml +
+                '<div class="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 transition group-hover:opacity-100">' +
+                  '<div class="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-white shadow-lg transition group-hover:translate-x-0.5">' +
+                    '<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="absolute right-3 top-3 rounded-full border border-white/15 bg-zinc-950/85 px-2.5 py-1 text-xs font-bold text-indigo-300 backdrop-blur-sm">' + badgeText + '</span>' +
+              '</div>' +
+              '<div class="p-4">' +
+                '<h3 class="line-clamp-1 text-base font-bold text-white">' + escapeHtml(video.title) + '</h3>' +
+                '<p class="mt-1 line-clamp-2 text-xs text-zinc-400">' + escapeHtml(video.description || 'No description provided.') + '</p>' +
+                '<div class="mt-4 flex items-center justify-between border-t border-zinc-800/80 pt-3 text-xs">' +
+                  '<div class="min-w-0">' +
+                    '<p class="truncate font-semibold text-zinc-200">' + escapeHtml(video.creatorName) + '</p>' +
+                    (video.creatorBio ? '<p class="truncate text-[11px] text-zinc-500">' + escapeHtml(video.creatorBio) + '</p>' : '') +
+                  '</div>' +
+                  '<span class="shrink-0 rounded-lg bg-zinc-800 px-2.5 py-1 font-medium text-zinc-300">' + count + (count === 1 ? ' review' : ' reviews') + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
       function setSourceTab(source) {
         selectedSource = source;
         if (source === 'local') {
           tabLocalBtn.className = 'rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white transition';
           tabUrlBtn.className = 'rounded-lg px-3 py-2 text-sm font-semibold text-zinc-400 transition hover:text-white';
-          localSourceSection.classList.remove('hidden');
-          urlSourceSection.classList.add('hidden');
+          localSourceFields.classList.remove('hidden');
+          urlSourceFields.classList.add('hidden');
         } else {
           tabUrlBtn.className = 'rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white transition';
           tabLocalBtn.className = 'rounded-lg px-3 py-2 text-sm font-semibold text-zinc-400 transition hover:text-white';
-          urlSourceSection.classList.remove('hidden');
-          localSourceSection.classList.add('hidden');
+          urlSourceFields.classList.remove('hidden');
+          localSourceFields.classList.add('hidden');
         }
       }
 
       function openPostModal() {
-        setSourceTab('local');
         postModal.classList.remove('hidden');
         postModal.classList.add('flex');
       }
@@ -632,46 +785,15 @@
         postModal.classList.remove('flex');
       }
 
-      function openDetailModal(videoId) {
-        const video = videos.find(function (v) { return v.id === videoId; });
-        if (!video) return;
-        activeVideoId = videoId;
-
-        detailAvatar.textContent = getInitials(video.creatorName);
-        detailCreatorName.textContent = video.creatorName;
-        detailCreatorBio.textContent = video.creatorBio || 'Creator';
-        detailTitle.textContent = video.title;
-        detailDesc.textContent = video.description || 'No description provided.';
-
-        // Render player
-        detailPlayerContainer.innerHTML = '';
-        const ytId = video.type === 'url' ? getYouTubeId(video.url) : null;
+      function renderPlayer(video) {
+        const ytId = extractYouTubeId(video.url);
         if (ytId) {
-          const iframe = document.createElement('iframe');
-          iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ytId);
-          iframe.className = 'h-full w-full';
-          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-          iframe.allowFullscreen = true;
-          detailPlayerContainer.appendChild(iframe);
-        } else {
-          const vidEl = document.createElement('video');
-          vidEl.src = video.url;
-          vidEl.controls = true;
-          vidEl.playsInline = true;
-          vidEl.className = 'h-full w-full bg-black';
-          detailPlayerContainer.appendChild(vidEl);
+          detailPlayerContainer.innerHTML =
+            '<iframe src="https://www.youtube.com/embed/' + escapeHtml(ytId) + '" class="h-full w-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+          return;
         }
-
-        renderComments();
-        detailModal.classList.remove('hidden');
-        detailModal.classList.add('flex');
-      }
-
-      function closeDetailModal() {
-        detailModal.classList.add('hidden');
-        detailModal.classList.remove('flex');
-        detailPlayerContainer.innerHTML = '';
-        activeVideoId = null;
+        detailPlayerContainer.innerHTML =
+          '<video src="' + escapeHtml(video.url) + '" controls playsinline class="h-full w-full object-contain bg-black"></video>';
       }
 
       function renderComments() {
@@ -679,114 +801,62 @@
         if (!video) return;
 
         const avg = getAverageRating(video);
-        const count = video.comments ? video.comments.length : 0;
-        detailAvgBadge.textContent = avg !== null ? '★ ' + formatRating(avg) + ' / 10' : 'Not rated yet';
-        detailReviewCount.textContent = count + (count === 1 ? ' review' : ' reviews');
+        const list = Array.isArray(video.comments) ? video.comments.slice() : [];
+        detailAvgBadge.textContent = avg !== null
+          ? 'Avg: ' + formatRating(avg) + ' / 10 (' + list.length + ')'
+          : 'No ratings yet';
 
-        const sorted = (video.comments || []).slice();
-        const mode = sortCommentsSelect.value;
-        if (mode === 'highest') {
-          sorted.sort(function (a, b) { return b.rating - a.rating; });
-        } else if (mode === 'lowest') {
-          sorted.sort(function (a, b) { return a.rating - b.rating; });
-        } else {
-          sorted.sort(function (a, b) { return b.createdAt - a.createdAt; });
-        }
+        const mode = sortCommentsSelect ? sortCommentsSelect.value : 'newest';
+        list.sort(function (a, b) {
+          if (mode === 'highest') return Number(b.rating) - Number(a.rating);
+          if (mode === 'lowest') return Number(a.rating) - Number(b.rating);
+          return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+        });
 
-        if (sorted.length === 0) {
-          commentsList.innerHTML = '<div class="rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/40 px-4 py-8 text-center text-sm text-zinc-500">No ratings yet. Be the first to rate this video out of 10!</div>';
+        if (!list.length) {
+          commentsList.innerHTML = '<p class="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-4 text-center text-sm text-zinc-500">No reviews yet. Be the first to rate this reel!</p>';
           return;
         }
 
-        commentsList.innerHTML = sorted.map(function (c) {
-          const dateStr = new Date(c.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        commentsList.innerHTML = list.map(function (c) {
           return (
-            '<div class="rounded-2xl border border-zinc-800 bg-zinc-950/70 p-4">' +
-              '<div class="mb-2 flex items-center justify-between gap-2">' +
-                '<div class="flex items-center gap-2.5">' +
-                  '<div class="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800 text-xs font-bold text-indigo-300">' + escapeHtml(getInitials(c.author)) + '</div>' +
-                  '<div>' +
-                    '<p class="text-sm font-semibold text-white">' + escapeHtml(c.author) + '</p>' +
-                    '<p class="text-[11px] text-zinc-500">' + escapeHtml(dateStr) + '</p>' +
-                  '</div>' +
-                '</div>' +
-                '<span class="rounded-lg bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-400">★ ' + formatRating(c.rating) + ' / 10</span>' +
+            '<div class="rounded-xl border border-zinc-800/90 bg-zinc-950/70 p-4">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-sm font-semibold text-white">' + escapeHtml(c.author) + '</span>' +
+                '<span class="rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-xs font-bold text-indigo-300">' + formatRating(c.rating) + ' / 10</span>' +
               '</div>' +
-              '<p class="text-sm leading-relaxed text-zinc-300">' + escapeHtml(c.text) + '</p>' +
+              '<p class="mt-2 text-sm text-zinc-300">' + escapeHtml(c.text) + '</p>' +
             '</div>'
           );
         }).join('');
       }
 
-      function renderGrid() {
-        if (videos.length === 0) {
-          emptyState.classList.remove('hidden');
-          toolbar.classList.add('hidden');
-          toolbar.classList.remove('flex');
-          videoGrid.innerHTML = '';
-          return;
-        }
+      function openDetailModal(videoId) {
+        const video = videos.find(function (v) { return v.id === videoId; });
+        if (!video) return;
 
-        emptyState.classList.add('hidden');
-        toolbar.classList.remove('hidden');
-        toolbar.classList.add('flex');
-        videoCount.textContent = videos.length + (videos.length === 1 ? ' video' : ' videos');
+        activeVideoId = video.id;
+        detailTitle.textContent = video.title;
+        detailCreatorLine.textContent = 'By ' + video.creatorName + (video.creatorBio ? ' • ' + video.creatorBio : '');
+        detailDescription.textContent = video.description || 'No description provided.';
+        renderPlayer(video);
+        renderComments();
 
-        const sorted = videos.slice();
-        const mode = sortVideosSelect.value;
-        if (mode === 'highest') {
-          sorted.sort(function (a, b) {
-            return (getAverageRating(b) ?? -1) - (getAverageRating(a) ?? -1);
-          });
-        } else if (mode === 'most-reviewed') {
-          sorted.sort(function (a, b) {
-            return (b.comments ? b.comments.length : 0) - (a.comments ? a.comments.length : 0);
-          });
-        } else {
-          sorted.sort(function (a, b) { return b.createdAt - a.createdAt; });
-        }
+        detailModal.classList.remove('hidden');
+        detailModal.classList.add('flex');
+      }
 
-        videoGrid.innerHTML = sorted.map(function (v) {
-          const avg = getAverageRating(v);
-          const count = v.comments ? v.comments.length : 0;
-          const badge = avg !== null ? '★ ' + formatRating(avg) + ' / 10' : 'No ratings';
-          const ytId = v.type === 'url' ? getYouTubeId(v.url) : null;
-
-          const preview = ytId
-            ? '<img src="https://img.youtube.com/vi/' + encodeURIComponent(ytId) + '/hqdefault.jpg" alt="' + escapeHtml(v.title) + '" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />'
-            : '<video src="' + escapeHtml(v.url) + '" muted preload="metadata" class="h-full w-full object-cover transition duration-300 group-hover:scale-105"></video>';
-
-          return (
-            '<article data-id="' + escapeHtml(v.id) + '" class="video-card group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/70 transition hover:border-indigo-500/60 hover:bg-zinc-900">' +
-              '<div class="relative aspect-video w-full overflow-hidden bg-black">' +
-                preview +
-                '<div class="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 transition group-hover:opacity-100">' +
-                  '<div class="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600/90 text-white shadow-lg">' +
-                    '<svg class="h-5 w-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' +
-                  '</div>' +
-                '</div>' +
-                '<span class="absolute right-2.5 top-2.5 rounded-lg bg-black/75 px-2 py-1 text-xs font-bold text-amber-400 backdrop-blur">' + badge + '</span>' +
-              '</div>' +
-              '<div class="flex flex-1 flex-col p-4">' +
-                '<h3 class="line-clamp-1 text-base font-bold text-white">' + escapeHtml(v.title) + '</h3>' +
-                '<p class="mt-1 line-clamp-2 text-xs text-zinc-400">' + escapeHtml(v.description || 'No description') + '</p>' +
-                '<div class="mt-auto flex items-center justify-between border-t border-zinc-800/80 pt-3 mt-4">' +
-                  '<div class="flex items-center gap-2">' +
-                    '<div class="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600/20 text-[11px] font-bold text-indigo-300">' + escapeHtml(getInitials(v.creatorName)) + '</div>' +
-                    '<span class="text-xs font-medium text-zinc-200">' + escapeHtml(v.creatorName) + '</span>' +
-                  '</div>' +
-                  '<span class="text-[11px] text-zinc-500">' + count + (count === 1 ? ' review' : ' reviews') + '</span>' +
-                '</div>' +
-              '</div>' +
-            '</article>'
-          );
-        }).join('');
+      function closeDetailModal() {
+        detailPlayerContainer.innerHTML = '';
+        activeVideoId = null;
+        detailModal.classList.add('hidden');
+        detailModal.classList.remove('flex');
       }
 
       // Event Listeners
       openPostModalBtn.addEventListener('click', openPostModal);
-      emptyPostBtn.addEventListener('click', openPostModal);
       closePostModalBtn.addEventListener('click', closePostModal);
+      cancelPostModalBtn.addEventListener('click', closePostModal);
       postModal.addEventListener('click', function (e) {
         if (e.target === postModal) closePostModal();
       });
@@ -794,18 +864,13 @@
       tabLocalBtn.addEventListener('click', function () { setSourceTab('local'); });
       tabUrlBtn.addEventListener('click', function () { setSourceTab('url'); });
 
-      videoFileInput.addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (file) {
-          selectedFile = file;
-          fileNameLabel.textContent = file.name;
-        } else {
-          selectedFile = null;
-          fileNameLabel.textContent = 'Click to select a video file';
-        }
+      videoFileInput.addEventListener('change', function () {
+        const file = videoFileInput.files && videoFileInput.files[0];
+        selectedFile = file || null;
+        fileNameLabel.textContent = file ? file.name : 'Click to select a video file';
       });
 
-      postVideoForm.addEventListener('submit', function (e) {
+      postVideoForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const title = videoTitleInput.value.trim();
         const description = videoDescInput.value.trim();
@@ -853,12 +918,21 @@
         saveVideos();
         renderGrid();
 
+        const synced = await publishVideoToCloud(newVideo);
+
         postVideoForm.reset();
         selectedFile = null;
         fileNameLabel.textContent = 'Click to select a video file';
         setSourceTab('local');
         closePostModal();
-        showToast('Video published!');
+
+        if (isBlob && cloudApiUrl) {
+          showToast('Saved locally (local video files cannot be shared via D1; use URL/YouTube for others).');
+        } else if (synced) {
+          showToast('Video published to Cloudflare D1!');
+        } else {
+          showToast('Video published locally!');
+        }
       });
 
       videoGrid.addEventListener('click', function (e) {
@@ -876,20 +950,64 @@
         if (e.target === detailModal) closeDetailModal();
       });
 
-      deleteVideoBtn.addEventListener('click', function () {
+      deleteVideoBtn.addEventListener('click', async function () {
         if (!activeVideoId) return;
-        videos = videos.filter(function (v) { return v.id !== activeVideoId; });
+        const targetId = activeVideoId;
+        videos = videos.filter(function (v) { return v.id !== targetId; });
         saveVideos();
         closeDetailModal();
         renderGrid();
+        await deleteVideoFromCloud(targetId);
         showToast('Video deleted.');
+      });
+
+      openCloudModalBtn.addEventListener('click', function () {
+        cloudApiUrlInput.value = cloudApiUrl;
+        updateCloudStatusUI();
+        cloudModal.classList.remove('hidden');
+        cloudModal.classList.add('flex');
+      });
+
+      closeCloudModalBtn.addEventListener('click', function () {
+        cloudModal.classList.add('hidden');
+        cloudModal.classList.remove('flex');
+      });
+
+      cloudModal.addEventListener('click', function (e) {
+        if (e.target === cloudModal) {
+          cloudModal.classList.add('hidden');
+          cloudModal.classList.remove('flex');
+        }
+      });
+
+      saveCloudApiBtn.addEventListener('click', async function () {
+        cloudApiUrl = normalizeCloudUrl(cloudApiUrlInput.value);
+        safeStorageSet(CLOUD_URL_KEY, cloudApiUrl);
+        const ok = await fetchCloudVideos();
+        renderGrid();
+        if (ok) {
+          showToast('Connected to Cloudflare D1!');
+          cloudModal.classList.add('hidden');
+          cloudModal.classList.remove('flex');
+        } else {
+          showToast('Could not reach Worker API. Check URL/CORS.', 'error');
+        }
+      });
+
+      clearCloudApiBtn.addEventListener('click', function () {
+        cloudApiUrl = '';
+        isCloudConnected = false;
+        cloudApiUrlInput.value = '';
+        safeStorageSet(CLOUD_URL_KEY, '');
+        updateCloudStatusUI();
+        showToast('Switched to local browser storage.');
       });
 
       ratingSlider.addEventListener('input', function () {
         ratingValueDisplay.textContent = formatRating(ratingSlider.value) + ' / 10';
       });
 
-      commentForm.addEventListener('submit', function (e) {
+      commentForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const video = videos.find(function (v) { return v.id === activeVideoId; });
         if (!video) return;
@@ -904,17 +1022,19 @@
         }
 
         if (!video.comments) video.comments = [];
-        video.comments.unshift({
+        const newComment = {
           id: 'c_' + Date.now(),
           author: author,
           rating: rating,
           text: text,
           createdAt: Date.now()
-        });
+        };
+        video.comments.unshift(newComment);
 
         saveVideos();
         renderComments();
         renderGrid();
+        await postCommentToCloud(video.id, newComment);
 
         commentForm.reset();
         ratingSlider.value = '8.0';
@@ -923,9 +1043,16 @@
       });
 
       // Initialize
+      cloudApiUrl = normalizeCloudUrl(safeStorageGet(CLOUD_URL_KEY) || DEFAULT_CLOUD_API_URL);
       loadVideos();
       setSourceTab('local');
+      updateCloudStatusUI();
       renderGrid();
+      if (cloudApiUrl) {
+        fetchCloudVideos().then(function (ok) {
+          if (ok) renderGrid();
+        });
+      }
     })();
   </script>
 </body>
